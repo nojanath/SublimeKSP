@@ -19,7 +19,6 @@ $CONTROL_PAR_DND_ACCEPT_ARRAY
 $CONTROL_PAR_DND_ACCEPT_AUDIO
 $CONTROL_PAR_DND_ACCEPT_MIDI
 $CONTROL_PAR_DND_BEHAVIOUR
-$CONTROL_PAR_ENABLE_DND
 $CONTROL_PAR_FILE_TYPE
 $CONTROL_PAR_FILEPATH
 $CONTROL_PAR_FONT_TYPE
@@ -433,6 +432,7 @@ $ENGINE_PAR_FREQ1
 $ENGINE_PAR_FREQ2
 $ENGINE_PAR_FREQ3
 $ENGINE_PAR_FREQUENCY
+$ENGINE_PAR_FROM_SCRIPT_MOD_ID
 $ENGINE_PAR_FUZZ_AMOUNT
 $ENGINE_PAR_FUZZ_BASS
 $ENGINE_PAR_FUZZ_MONO
@@ -900,7 +900,6 @@ $EVENT_PAR_SOURCE
 $EVENT_PAR_TRACK_NR
 $EVENT_PAR_TUNE
 $EVENT_PAR_VELOCITY
-$EVENT_PAR_VELOCITY_2
 $EVENT_PAR_VOLUME
 $EVENT_PAR_ZONE_ID
 $EVENT_STATUS_INACTIVE
@@ -1578,6 +1577,8 @@ $SIGNATURE_NUM
 %NI_USER_ZONE_IDS
 %NOTE_DURATION
 %POLY_AT
+%SLOT_TYPE
+%SLOTS_AFFECTED
 @NI_ASYNC_STR_VALUE
 !NI_DND_ITEMS_ARRAY
 !NI_DND_ITEMS_AUDIO
@@ -1593,22 +1594,31 @@ START_INC(<text>, <from>, <to>)
 END_INC
 _get_engine_par(<parameter>, <group>, <slot>, <generic>):integer
 _get_engine_par_disp(<parameter>, <group>, <slot>, <generic>):string
+_get_engine_par_m(<parameter>, <instr-slot-idx>, <slot>, <generic>):integer
+_get_engine_par_disp_m(<parameter>, <instr-slot-idx>, <slot>, <generic>):string
 _get_folder(<file-path>):string
 _load_ir_sample(<file-name>, <slot>, <generic>):integer
+_load_ir_sample_m(<file-name>, <output-idx>, <slot>, <generic>):integer
+_load_patch(<file-path>, <instr-slot-idx>)
 _num_slices(<group-idx>):integer
 _pgs_create_key(<key-id>, <size>)
 _pgs_get_key_val(<key-id>, <index>):integer
 _pgs_key_exists(<key-id>):boolean
 _pgs_set_key_val(<key-id>, <index>, <value>)
+_purge_group(<group-idx>, <mode>):integer
 _read_persistent_var(<variable>)
+_redirect_output(<event-id>, <output-type>, <output-idx>)
+_reset_engine(<instr-slot-idx>)
 _reset_rls_trig_counter(<note>)
 _set_engine_par(<parameter>, <value>, <group>, <slot>, <generic>):integer
+_set_engine_par_m(<parameter>, <value>, <instr-slot-idx>, <slot>, <generic>):integer
 _set_skin_offset(<value>)
 _slice_idx_loop_end(<group-idx>, <loop-idx>):integer
 _slice_idx_loop_start(<group-idx>, <loop-idx>):integer
 _slice_length(<group-idx>, <slice-idx>):integer
 _slice_loop_count(<group-idx>, <loop-idx>):integer
 _slice_start(<group-idx>, <slice-idx>):integer
+_unload_slot(<instr-slot-idx>)
 _will_never_terminate(<event-id>)
 abs(<real-value>):real
 acos(<real-value>):real
